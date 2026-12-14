@@ -173,7 +173,8 @@ a { color: var(--accent); }
   cursor: pointer;
   transition: background 0.12s, border-color 0.12s;
 }
-.option:hover { background: var(--option-hover); border-color: var(--fg-dim); }
+@media (hover: hover) and (pointer: fine) { .option:hover { background: var(--option-hover); border-color: var(--fg-dim); } }
+.option { -webkit-tap-highlight-color: transparent; }
 .option.selected {
   background: var(--option-selected);
   border-color: var(--option-border-selected);
@@ -329,8 +330,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   <!-- INTRO -->
   <div class="screen active" id="intro-screen">
     <div class="intro">
-      <h1>Where is your memory <em>scattered?</em></h1>
-      <p>Find where you lose the most time. Get one first move. Free.</p>
+      <h1>What do you keep <em>looking for?</em></h1>
+      <p>Five quick questions. One thing to fix this week. Free.</p>
       <div class="intro-meta">5 questions &middot; 1 minute</div>
       <div class="btn-group" style="justify-content:center; margin-top:2rem;">
         <button class="btn btn-primary" onclick="startQuiz()">Start</button>
@@ -357,26 +358,26 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 <script>
 var QUESTIONS = [
-  { num: "Question 1", text: "What do you hunt for most?", options: [
+  { num: "Question 1", text: "What do you look for most often?", options: [
     { label: "An email I know I got", tag: "email" },
-    { label: "A file or an attachment", tag: "files" },
+    { label: "A document or an attachment", tag: "files" },
     { label: "Something I worked out in an AI chat", tag: "chats" },
-    { label: "Something I meant to do, and forgot", tag: "forgot" } ] },
-  { num: "Question 2", text: "You open a new AI chat. What happens?", options: [
-    { label: "I explain myself from scratch", tag: "scratch" },
-    { label: "I paste in old notes first", tag: "paste" },
-    { label: "It already knows my work", tag: "knows" },
+    { label: "Something I meant to do, and didn’t", tag: "forgot" } ] },
+  { num: "Question 2", text: "You start a new AI chat. What’s the first thing you do?", options: [
+    { label: "Type out the background again", tag: "scratch" },
+    { label: "Paste in old notes", tag: "paste" },
+    { label: "Nothing. It has what it needs", tag: "knows" },
     { label: "I don’t use AI yet", tag: "none" } ] },
-  { num: "Question 3", text: "A client asks what you promised in March. How long to find it?", options: [
-    { label: "About a minute", tag: "minute" },
-    { label: "Ten minutes of searching", tag: "ten" },
-    { label: "Most of an hour", tag: "hour" },
-    { label: "I’d have to guess", tag: "guess" } ] },
-  { num: "Question 4", text: "Where do your email, files and chats live?", options: [
-    { label: "One place I can search", tag: "one" },
-    { label: "Two or three places", tag: "few" },
-    { label: "Everywhere", tag: "everywhere" },
-    { label: "I’m not sure", tag: "unsure" } ] },
+  { num: "Question 3", text: "A client says, “You told me you’d handle that.” Can you check?", options: [
+    { label: "Yes, in a minute", tag: "minute" },
+    { label: "Yes, after some digging", tag: "dig" },
+    { label: "Maybe, if I’m lucky", tag: "maybe" },
+    { label: "No. I’d take their word", tag: "no" } ] },
+  { num: "Question 4", text: "How many places do you check before you give up?", options: [
+    { label: "One", tag: "one" },
+    { label: "Two or three", tag: "few" },
+    { label: "I lose count", tag: "many" },
+    { label: "I ask someone else", tag: "ask" } ] },
   { num: "Question 5", text: "Which AI subscription do you pay for?", options: [
     { label: "ChatGPT", tag: "chatgpt" },
     { label: "Claude", tag: "claude" },
@@ -386,36 +387,36 @@ var QUESTIONS = [
 
 var RESULTS = {
   email: {
-    name: "Buried in Email",
-    quote: "“I know I got that email.”",
-    mirror: "The answer is in a thread somewhere. You can’t find it while the client is on the phone.",
-    cost: "The hour you lose hunting. The evening spent catching up.",
+    name: "Your Inbox Is the Filing Cabinet",
+    quote: "“It’s in my inbox somewhere.”",
+    mirror: "Your inbox holds your promises, your prices and your history. It was built to deliver mail, not to answer questions.",
+    cost: "You scroll and search while someone waits. Or you answer from memory and hope you’re right.",
     move: "Search your inbox for the last thing you promised a client. Time it. That number is the problem.",
-    sprint: "Your email goes into one private, searchable memory on your computer. Ask what you promised in March, and it shows you the email."
+    sprint: "We turn those years of mail into something you can question in plain English. You get the answer, and the message it came from."
   },
   files: {
-    name: "Files in Too Many Places",
-    quote: "“It’s here somewhere.”",
-    mirror: "The contractor’s quote from last spring. The insurance renewal. The school forms. Each one in a different place.",
-    cost: "You lose an hour hunting for one attachment.",
-    move: "Write down every place a file can be: laptop, phone, drives, email. Count them.",
-    sprint: "We organize your files, with your email and AI chats, into one place. Already organized. Nothing moves from where it is now."
+    name: "Too Many Drawers",
+    quote: "“Which version is the real one?”",
+    mirror: "Laptop, phone, cloud drive, downloads, attachments. Every document has a home. You just don’t know which one.",
+    cost: "You redo work you already did. Or you send the old version.",
+    move: "Write down every place a document can be. Count them.",
+    sprint: "We index what you have, right where it sits. You ask for a document in your own words, and it finds it."
   },
   chats: {
-    name: "Every Chat Starts From Zero",
-    quote: "“I already explained this.”",
-    mirror: "You worked it out once, with AI. Now it’s lost in months of chats. The next chat knows none of it.",
-    cost: "You explain yourself from scratch, every time. You get less from the subscription you already pay for.",
-    move: "Find your three most useful AI chats. Save them in one folder. That’s the start of a memory.",
-    sprint: "Your chat history becomes part of one memory. Every time you add to it, it knows more. We call that recursive learning."
+    name: "Good Thinking, Thrown Away",
+    quote: "“Didn’t I solve this already?”",
+    mirror: "You had a great session with ChatGPT or Claude. Then you closed the tab. That thinking is gone unless you remember which chat it was.",
+    cost: "You pay for the same answer twice. Once then, and once again now.",
+    move: "Find your three most useful AI chats. Save them in one folder. That’s a start.",
+    sprint: "Your past chats become material your AI can draw on. Today’s chat picks up where the useful ones stopped."
   },
   forgot: {
-    name: "The Low Hum",
-    quote: "“What am I forgetting?”",
-    mirror: "Nothing is lost, exactly. It’s all in your head. The follow-up. The friend you meant to write back.",
-    cost: "The low hum of everything you’re afraid you forgot.",
-    move: "Tonight, write down every open follow-up you can remember. Ten minutes. Look at the length of the list.",
-    sprint: "It looks for patterns across your email, files and chats. It can have your follow-ups ready each morning, if you ask."
+    name: "Your Head Is the To-Do List",
+    quote: "“I’ll remember.”",
+    mirror: "Open loops with clients, family and friends. None of them written down in one place. You carry them all.",
+    cost: "Things slip. And the ones that don’t slip still take up room.",
+    move: "Tonight, write down every open loop you can remember. Ten minutes. Look at the length of the list.",
+    sprint: "It reads across your mail, documents and chats, and can list what is still open. You decide what to do about each one."
   }
 };
 
