@@ -330,8 +330,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   <!-- INTRO -->
   <div class="screen active" id="intro-screen">
     <div class="intro">
-      <h1>What do you keep <em>looking for?</em></h1>
-      <p>Five quick questions. One thing to fix this week. Free.</p>
+      <h1>Where is your memory <em>scattered?</em></h1>
+      <p>Find where you lose the most time. Get one first move. Free.</p>
       <div class="intro-meta">5 questions &middot; 1 minute</div>
       <div class="btn-group" style="justify-content:center; margin-top:2rem;">
         <button class="btn btn-primary" onclick="startQuiz()">Start</button>
@@ -358,26 +358,26 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 <script>
 var QUESTIONS = [
-  { num: "Question 1", text: "What do you look for most often?", options: [
+  { num: "Question 1", text: "What do you hunt for most?", options: [
     { label: "An email I know I got", tag: "email" },
-    { label: "A document or an attachment", tag: "files" },
+    { label: "A file or an attachment", tag: "files" },
     { label: "Something I worked out in an AI chat", tag: "chats" },
-    { label: "Something I meant to do, and didn’t", tag: "forgot" } ] },
-  { num: "Question 2", text: "You start a new AI chat. What’s the first thing you do?", options: [
-    { label: "Type out the background again", tag: "scratch" },
-    { label: "Paste in old notes", tag: "paste" },
-    { label: "Nothing. It has what it needs", tag: "knows" },
+    { label: "Something I meant to do, and forgot", tag: "forgot" } ] },
+  { num: "Question 2", text: "You open a new AI chat. What happens?", options: [
+    { label: "I explain myself from scratch", tag: "scratch" },
+    { label: "I paste in old notes first", tag: "paste" },
+    { label: "It already knows my work", tag: "knows" },
     { label: "I don’t use AI yet", tag: "none" } ] },
-  { num: "Question 3", text: "A client says, “You told me you’d handle that.” Can you check?", options: [
-    { label: "Yes, in a minute", tag: "minute" },
-    { label: "Yes, after some digging", tag: "dig" },
-    { label: "Maybe, if I’m lucky", tag: "maybe" },
-    { label: "No. I’d take their word", tag: "no" } ] },
-  { num: "Question 4", text: "How many places do you check before you give up?", options: [
-    { label: "One", tag: "one" },
-    { label: "Two or three", tag: "few" },
-    { label: "I lose count", tag: "many" },
-    { label: "I ask someone else", tag: "ask" } ] },
+  { num: "Question 3", text: "A client asks what you promised in March. How long to find it?", options: [
+    { label: "About a minute", tag: "minute" },
+    { label: "Ten minutes of searching", tag: "ten" },
+    { label: "Most of an hour", tag: "hour" },
+    { label: "I’d have to guess", tag: "guess" } ] },
+  { num: "Question 4", text: "Where do your email, files and chats live?", options: [
+    { label: "One place I can search", tag: "one" },
+    { label: "Two or three places", tag: "few" },
+    { label: "Everywhere", tag: "everywhere" },
+    { label: "I’m not sure", tag: "unsure" } ] },
   { num: "Question 5", text: "Which AI subscription do you pay for?", options: [
     { label: "ChatGPT", tag: "chatgpt" },
     { label: "Claude", tag: "claude" },
