@@ -1069,6 +1069,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .cta-lead { font-size: 1.25rem; line-height: 1.5; color: var(--fg-muted); max-width: 46ch; margin: 0 auto 1.5rem; }
 .section-subtitle + .section-subtitle { margin-top: 1rem; }
 @media (max-width: 600px) { .ask-list li { font-size: 1.4rem; } .cta-lead { font-size: 1.35rem; } }
+.hero-video { display: block; width: 100%; max-width: 860px; aspect-ratio: 16 / 9; margin: 0 auto 2rem; border-radius: 10px; background: #0b1424; box-shadow: 0 12px 40px rgba(11,20,36,0.25); }
 </style>
 
 <!-- =========== NAV =========== -->
@@ -1084,6 +1085,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 <!-- =========== HERO =========== -->
 <header class="hero wrap">
   <div class="hero-eyebrow">The One-Day Second Brain</div>
+  <video class="hero-video" controls playsinline preload="metadata" poster="media/second-brain-explainer.jpg">
+    <source src="media/second-brain-explainer.mp4" type="video/mp4">
+  </video>
   <h1>You are not behind on AI.<br>You are buried in <em>hype.</em></h1>
   <p class="hero-body">What you need is simple: an AI that already knows your work and your life. So you stop explaining yourself from scratch.</p>
   <div class="hero-ctas">
