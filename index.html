@@ -1092,6 +1092,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   <p class="hero-body">What you need is simple: an AI that already knows your work and your life. So you stop explaining yourself from scratch.</p>
   <div class="hero-ctas">
     <a href="https://calendly.com/roidigital/30min" class="btn btn-primary">Book a Free Call</a>
+    <a href="quiz/" class="btn btn-secondary">Take the 1-Minute Check</a>
   </div>
 </header>
 
@@ -1209,4 +1210,30 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
   });
 });
 
+</script>
+
+<!-- Calendly: book in a pop-up, then return to the page -->
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<style>
+.booked-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10000; background: #0b1424; color: #fff; text-align: center; padding: 1.1rem 1.25rem; font: 700 1.15rem/1.4 'Nunito Sans', sans-serif; border-top: 3px solid #D4A056; }
+</style>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="calendly.com"]');
+  if (!a || !window.Calendly) return;
+  e.preventDefault();
+  Calendly.initPopupWidget({ url: a.href });
+});
+window.addEventListener('message', function (e) {
+  if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+  setTimeout(function () {
+    if (window.Calendly) Calendly.closePopupWidget();
+    if (document.querySelector('.booked-bar')) return;
+    var bar = document.createElement('div');
+    bar.className = 'booked-bar';
+    bar.textContent = 'You are booked. Check your email for the invite.';
+    document.body.appendChild(bar);
+  }, 5000);
+});
 </script>
